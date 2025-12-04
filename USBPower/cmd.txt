@@ -1,0 +1,1 @@
+pyinstaller -F -w professional_monitor.py -i D:\HiSuite.ico --name PowerGauge

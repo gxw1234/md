@@ -1,0 +1,101 @@
+
+#版本查询 0x02
+#设置等级设置 0x03
+
+
+#版本查询 0x02
+#设置等级设置 0x03
+#通用正常用例
+set_dormancy_01:
+  - #获取版本
+    title: '空闲的低功耗切换低功耗状态，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'15': ['0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+
+
+set_dormancy_02:
+  - #获取版本
+    title: '空闲的低功耗切换低功耗状态，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'15': ['1', '1', '0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+set_dormancy_03:
+  - #获取版本
+    title: '空闲的低功耗切换低功耗状态，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'15': ['1', '1', '0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+
+set_dormancy_04:
+  - #获取版本
+    title: '空闲的低功耗切换低功耗状态，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'10': ['1', '0'], '15': ['1', '1', '0', '0', '1', '1', '1']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+set_dormancy_05:
+  - #获取版本
+    title: '空闲的低功耗切换低功耗状态，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'02': ['0200010a0200010a'], 'FF': [0], '10': ['1', '0'], '15': ['1', '1', '0', '0', '0', '0', '1', '0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+
+set_dormancy_07:
+  - #获取版本
+    title: '唤醒以后在识别技能过程中进入低功耗'
+    CaseID: 'Evaluate-01-001'
+    assert: {'10': ['1', '0'], '15': ['1', '0', '0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+
+set_dormancy_08:
+  - #获取版本
+    title: '唤醒以后在识别技能过程中进入低功耗，再进入高功耗，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'10': ['1', '0', '1', '0'], '15': ['1', '0', '1', '1', '1']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+
+set_dormancy_09:
+  - #获取版本
+    title: '唤醒以后在识别技能过程中进入低功耗，再进入高功耗，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'01': ['系统初始化成功'], '10': ['1', '0'], '15': ['0', '0', '0', '0', '1', '0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+set_dormancy_10:
+  - #获取版本
+    title: '唤醒以后在识别技能过程中进入低功耗，再进入高功耗，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'01': ['系统初始化成功'], '10': ['1', '0'], '15': ['0', '0', '0', '0', '1', '0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+set_dormancy_11:
+  - #获取版本
+    title: '唤醒以后在识别技能过程中进入低功耗，再进入高功耗，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'15': ['1', '0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+
+set_dormancy_12:
+  - #获取版本
+    title: '唤醒以后在识别技能过程中进入低功耗，再进入高功耗，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'15': ['0', '0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+
+set_dormancy_13:
+  - #获取版本
+    title: '唤醒以后在识别技能过程中进入低功耗，再进入高功耗，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'15': ['0', '0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+set_dormancy_14:
+  - #获取版本
+    title: '唤醒以后在识别技能过程中进入低功耗，再进入高功耗，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'10': ['1', '0'], '15': ['0', '0', '1', '0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'
+
+set_dormancy_15:
+  - #获取版本
+    title: '唤醒以后在识别技能过程中进入低功耗，再进入高功耗，再唤醒'
+    CaseID: 'Evaluate-01-001'
+    assert: {'10': ['1', '0'], '15': ['0', '0', '1', '0', '0']}
+    wav_path: 'D:\py\md\dox\hello.wav'

@@ -1,0 +1,302 @@
+
+#版本查询 0x02
+#设置等级设置 0x03
+#通用正常用例
+Get_version_02:
+  - #获取版本
+    title : 'Evaluate-01获取版本'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 2
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '02': ['0200010702000107']}
+Get_version_02_1:
+  - #获取版本
+    title : 'Evaluate-01获取版本  错误的校验和'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : "58460B000057F00002000B"
+    cmd_data: 0
+    assert: {'01': ['数据帧格式错误']}
+Get_version_02_2:
+  - #获取版本
+    title : 'Evaluate-01获取版本 连发三条'
+    CaseID : 'Evaluate-01-001'
+    test_bumber : 2
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令', '收到正确的命令', '收到正确的命令'], '02': ['0200010602000107', '0200010602000107', '0200010602000107']}
+#通用正常用例
+Log_level_setting_03:
+  - #日志等级设置
+    title : '日志等级设置为o  禁用日志打印'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 0
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['禁用日志打印']}
+  -
+    title : '日志等级设置为45  错误日志信息'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 45
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['错误日志信息']}
+  -
+    title : '日志等级设置为57  警告日志信息'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 57
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['警告日志信息']}
+  -
+    title : '日志等级设置为49  提示日志信息'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 49
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['提示日志信息']}
+  -
+    title : '日志等级设置为44  调试日志信息'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 44
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['调试日志信息']}
+  -
+    title : '日志等级设置为56  普通日志信息'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 56
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['普通日志信息']}
+  -
+    title : '日志等级设置为56  普通日志信息'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 22
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['普通日志信息']}
+
+#通用正常用例
+Set_esr_04_02:
+  - #0x02 设置ESR超时
+    title : ' 设置ESR超时  0 '
+    CaseID : 'Evaluate-01-001'
+    time_out : 0
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令']}
+  - #0x02 设置ESR超时
+    title : ' 设置ESR超时  1 '
+    CaseID : 'Evaluate-01-001'
+    time_out : 1
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令']}
+  - #0x02 设置ESR超时
+    title : ' 设置ESR超时  120 '
+    CaseID : 'Evaluate-01-001'
+    time_out : 120
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令']}
+  - #0x02 设置ESR超时
+    title : ' 设置ESR超时  2147483647 '
+    CaseID : 'Evaluate-01-001'
+    time_out : 2147483647
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令']}
+
+#通用正常用例
+Set_esr_04_03:
+  - #0x03 算法模式
+    title : ' 0x00:IVW 模式 '
+    CaseID : 'Evaluate-01-001'
+    mode : 0
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令']}
+  - #0x02 算法模式
+    title : ' 0x01:ESR 模式 '
+    CaseID : 'Evaluate-01-001'
+    mode : 1
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令']}
+  - #0x02 算法模式
+    title : ' 0x02:OneShot 模 '
+    CaseID : 'Evaluate-01-001'
+    mode : 2
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令']}
+  - #0x02 算法模式
+    title : ' 0x03:Multi 模式 '
+    CaseID : 'Evaluate-01-001'
+    mode : 3
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令']}
+  - #0x02 算法模式
+    title : ' 不存在的 04'
+    CaseID : 'Evaluate-01-001'
+    mode : 4
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令']}
+
+#通用正常用例
+Set_esr_04_04:
+  - #0x04 唤醒灵敏度
+    title : '唤醒灵敏度  0 '
+    CaseID : 'Evaluate-01-001'
+    sensitivity : 0
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令', '收到正确的命令'], '13': ['0']}
+  - #0x04 唤醒灵敏度
+    title : '唤醒灵敏度  20 '
+    CaseID : 'Evaluate-01-001'
+    sensitivity : 20
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令', '收到正确的命令'], '13': ['20']}
+  - #0x04 唤醒灵敏度
+    title : '唤醒灵敏度  50 '
+    CaseID : 'Evaluate-01-001'
+    sensitivity : 50
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令', '收到正确的命令'], '13': ['50']}
+  - #0x04 唤醒灵敏度
+    title : '唤醒灵敏度  100 '
+    CaseID : 'Evaluate-01-001'
+    sensitivity : 100
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令', '收到正确的命令'], '13': ['100']}
+  - #0x04 唤醒灵敏度
+    title : '唤醒灵敏度  101 '
+    CaseID : 'Evaluate-01-001'
+    sensitivity : 101
+    cmd_data: 0
+    assert: {'01': ['命令帧执行错误', '收到正确的命令'], '13': ['100']}
+
+Set_esr_ff:
+  - #心跳0xFF
+    title : ' 心跳0xFF '
+    CaseID : 'Evaluate-01-001'
+    mode : 0
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'],'FF': [0]}
+
+Bin_ota:
+  - #OTA  0X06
+    title : ' 正常OTA '
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\ota\b.bin'
+    bin_file_1 : 'D:\py\md\ota\ota\a.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000602030006'], '15': ['0'], '06': ['准备接收', 'OTA成功']}
+
+Bin_ota_2:
+  - #OTA  0X06
+    title : ' OTA 到一半的时候再重新OTA，再重启升级，查询版本'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000602030006', '0203000402030004'], '06': ['准备接收', 'OTA成功']}
+
+Bin_ota_3:
+  - #OTA  0X06
+    title : ' OTA 到一半的时候再重新OTA，再重启升级，查询版本'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000602030006'], '15': ['0'], '06': ['准备接收', '准备接收', 'OTA成功']}
+Bin_ota_5:
+  - #OTA  0X06
+    title : ' OTA 到一半的时候再重新OTA，再重启升级，查询版本'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000602030006'], '15': ['0'], '06': ['准备接收']}
+
+Bin_ota_6:
+  - #OTA  0X06
+    title : ' OTA完成之后不重启，再重新OTA'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000602030006', '0203000602030006'], '15': ['0'], '06': ['准备接收', '准备接收', 'OTA成功']}
+
+Bin_ota_7:
+  - #OTA  0X06
+    title : ' 只发0x01 开始升级，重启CSK'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000402030004', '0203000402030004'], '06': ['准备接收', '准备接收']}
+
+Bin_ota_8:
+  - #OTA  0X06
+    title : ' 只发0x01 开始升级，重启CSK'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000402030004', '0203000602030006'], '15': ['0'], '06': ['准备接收', '准备接收', 'OTA成功']}
+Bin_ota_9:
+  - #OTA  0X06
+    title : ' 不发x01 开始升级，直接发0x02 数据传输'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000402030004', '0203000602030006'], '15': ['0'], '06': ['准备接收', '准备接收', 'OTA成功']}
+
+Bin_ota_10:
+  - #OTA  0X06
+    title : ' 不发x01 开始升级，直接发0x02 数据传输'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000402030004', '0203000602030006'], '15': ['0'], '06': ['准备接收', '准备接收', 'OTA成功']}
+Bin_ota_11:
+  - #OTA  0X06
+    title : ' 不发x01 开始升级，直接发0x02 数据传输'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000402030004', '0203000602030006'], '15': ['0'], '06': ['准备接收', '准备接收', 'OTA成功']}
+
+Bin_ota_12:
+  - #OTA  0X06
+    title : ' 不发x01 开始升级，直接发0x02 数据传输'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功', '系统初始化成功'], '02': ['0203000602030006'], '15': ['0'], '06': ['准备接收', '准备接收', '准备接收', 'OTA成功']}
+
+Bin_ota_13:
+  - #OTA  0X06
+    title : ' 不发x01 开始升级，直接发0x02 数据传输'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功', '系统初始化成功'], '02': ['0203000602030006'], '15': ['0'], '06': ['准备接收', '准备接收', '准备接收', 'OTA成功']}
+Bin_ota_14:
+  - #OTA  0X06
+    title : ' 不发x01 开始升级，直接发0x02 数据传输'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000602030006'], '15': ['0'], '06': ['准备接收', 'OTA成功']}
+Bin_ota_15:
+  - #OTA  0X06
+    title : ' 不发x01 开始升级，直接发0x02 数据传输'
+    CaseID : 'Evaluate-01-001'
+    bin_file : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1006.bin'
+    bin_file_1 : 'D:\py\md\ota\2.3.0.1006\ota_2.3.0.1004.bin'
+    cmd_data: 0
+    assert: {'01': ['系统初始化成功'], '02': ['0203000602030006'], '15': ['0'], '06': ['准备接收', 'OTA成功']}
+
+
+rouse_case:
+  - #唤醒
+    title : ' 唤醒 '
+    CaseID : 'Evaluate-01-001'
+    wav_path : 'D:\py\md\dox\hello.wav'
+    cmd_data: 0
+    assert: {'06': ['准备接收', 'OTA成功']}
+    test_bumber: 1
+
+

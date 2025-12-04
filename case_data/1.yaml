@@ -1,0 +1,50 @@
+
+#版本查询 0x02
+#设置等级设置 0x03
+
+
+#通用正常用例
+Get_version_02:
+  - #获取版本
+    title : 'Evaluate-01正常评测音频进行评测'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 2
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '02': ['0100060201000602ed58460b000057ff000110']}
+
+
+#通用正常用例
+Log_level_setting_03:
+  -
+    title : 'Evaluate-01日志等级设置为45  错误日志信息'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 45
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['错误日志信息']}
+  -
+    title : 'Evaluate-01日志等级设置为57  警告日志信息'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 57
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['警告日志信息']}
+  -
+    title : 'Evaluate-01日志等级设置为49  提示日志信息'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 49
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['提示日志信息']}
+  -
+    title : 'Evaluate-01日志等级设置为44  调试日志信息'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 44
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['调试日志信息']}
+  -
+    title : 'Evaluate-01日志等级设置为56  普通日志信息'
+    CaseID : 'Evaluate-01-001'
+    cmd_type : 56
+    cmd_data: 0
+    assert: {'01': ['收到正确的命令'], '03': ['普通日志信息']}
+
+
+
